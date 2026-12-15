@@ -10,6 +10,9 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-PLM73FC4');</script>
   <!-- End Google Tag Manager -->
+<!-- Google tag (Google Ads AW-18444236542) -->
+<script>(function(w,d,id){if(!/(^|\.)athenainternational\.org$/.test(location.hostname))return;w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments)};w.gtag('js',new Date());w.gtag('config',id);var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;d.head.appendChild(s);})(window,document,'AW-18444236542');</script>
+
   <!-- Zeffy purchase -> GTM (purchase_stape). Fires ONLY when the URL has ?purchase=zeffy
        (post-checkout redirect). Plain visits (hotel link sent by email) never fire. Do not remove. -->
   <script>
@@ -76,6 +79,10 @@
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ ecommerce: null, user_data: null });
       window.dataLayer.push(payload);
+      // Google Ads: conversão de compra de ingresso, mesma trava do purchase_stape.
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', { send_to: 'AW-18444236542/UPSbCK_B5fccEP7t8tpE', value: value, currency: currency, transaction_id: orderId });
+      }
 
       try { if (store) store.setItem(lockKey, String(Date.now())); } catch (e) {}
       cleanUrl();
