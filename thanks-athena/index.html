@@ -83,6 +83,11 @@
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'conversion', { send_to: 'AW-18444236542/UPSbCK_B5fccEP7t8tpE', value: value, currency: currency, transaction_id: orderId });
       }
+      // Google Ad Grants (596-512-4505): mesma compra, mesma trava.
+      if (typeof window.gtag === 'function') {
+        window.gtag('config', 'AW-18640081758', { send_page_view: false });
+        window.gtag('event', 'conversion', { send_to: 'AW-18640081758/f0YTCNvqys4dEN6mpLhF', value: value, currency: currency, transaction_id: orderId });
+      }
 
       try { if (store) store.setItem(lockKey, String(Date.now())); } catch (e) {}
       cleanUrl();
