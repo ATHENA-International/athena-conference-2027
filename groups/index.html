@@ -50,12 +50,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="2485" />
     <meta property="og:image:height" content="1301" />
-    <meta property="og:image:alt" content="Two women working side by side over a table of cards in a hands-on ATHENA micro-lab" />
+    <meta property="og:image:alt" content="Two women working side by side over a table of cards in a hands-on ATHENA workshop" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ATHENA 2027 | Group Registration" />
     <meta name="twitter:description" content="Group rates for ATHENA 2027: 10% off for 5 to 9 attendees, 15% off for 10 to 19, and 20% off for 20 or more. January 28-30, 2027, Hilton Los Angeles/Universal City." />
     <meta name="twitter:image" content="https://conference.athenainternational.org/assets/conference-2027/og/athena-2027-share-groups.jpg?v=3" />
-    <meta name="twitter:image:alt" content="Two women working side by side over a table of cards in a hands-on ATHENA micro-lab" />
+    <meta name="twitter:image:alt" content="Two women working side by side over a table of cards in a hands-on ATHENA workshop" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <style>
       :root {
@@ -228,7 +228,19 @@
       .checklist li::before { content: ""; width: 9px; height: 8px; margin-top: 0.5em; background: var(--gold); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
       .custom { background: var(--cream); border: 1.5px solid var(--gold); border-left-width: 5px; }
       .who-sec { background: var(--tint); }
-    /* logo-min-48 */ .top .wrap > a img { height: 80px; width: auto; margin: -10px 0; display: block; } footer .wrap > a img { height: 80px; width: auto; }</style>
+    /* logo-min-48 */ .top .wrap > a img { height: 80px; width: auto; margin: -10px 0; display: block; } footer .wrap > a img { height: 80px; width: auto; }
+      /* (18/12) hero: link pra aprovação do gestor; no celular o texto vem antes da foto e o botão do topo não quebra */
+      .hero-approve { margin-top: 18px; font-size: 0.98rem; color: rgba(255,255,255,0.82); }
+      .hero-approve a { color: #D6BA80; text-decoration: underline; text-underline-offset: 3px; }
+      .top .btn { white-space: nowrap; }
+      @media (max-width: 860px) {
+        .hero .hero-img { order: 2; max-width: 420px; margin: 8px auto 0; }
+        .top .btn { padding: 10px 14px; font-size: 12px; }
+        .hero-tiers > div { padding: 10px 10px !important; }
+        .hero-tiers b { font-size: 1.2rem !important; white-space: nowrap; }
+        .hero-tiers span { font-size: 12px !important; }
+      }
+</style>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -267,7 +279,7 @@
 
     <div class="top">
       <div class="wrap">
-        <a href="https://conference.athenainternational.org/" aria-label="ATHENA 2027 Conference"><img src="/assets/conference-2027/index-B-assets/brandbook/A-Logo-White.svg" alt="ATHENA International" width="72" height="36" /></a>
+        <a href="/" aria-label="ATHENA 2027 Conference"><img src="/assets/conference-2027/index-B-assets/brandbook/A-Logo-White.svg" alt="ATHENA International" width="72" height="36" /></a>
         <span class="top-tag">ATHENA 2027 · Group registration</span>
         <a href="#calc" class="btn btn-gold">Price your group</a>
       </div>
@@ -279,7 +291,7 @@
         <div>
           <span class="eyebrow">Group registration · ATHENA 2027</span>
           <h1>Send your team. <em>Bring them back leading.</em></h1>
-          <p class="sub">Group rates on General Admission and VIP for teams of 5 or more. Three days of keynotes, hands-on micro-labs, and connection in Los Angeles, January 28-30, 2027.</p>
+          <p class="sub">Three days of practical leadership training in Los Angeles, January 28-30, 2027, plus eight live online Leadership Labs that keep your team growing after. Group rates on General Admission and VIP for teams of 5 or more.</p>
           <div class="hero-tiers">
             <div><b>10% off</b><span>5 to 9 attendees</span></div>
             <div><b>15% off</b><span>10 to 19 attendees</span></div>
@@ -287,11 +299,12 @@
           </div>
           <div class="hero-cta">
             <a href="#calc" class="btn btn-gold">Price your group</a>
-            <a href="https://conference.athenainternational.org/#agenda" class="btn btn-line">See the agenda</a>
+            <a href="/#agenda" class="btn btn-line">See the agenda</a>
           </div>
+          <p class="hero-approve">Need a yes from your boss? <a href="/#make-the-case">Use our ready-made email to make the case</a>.</p>
         </div>
         <div class="hero-img">
-          <img src="/assets/conference-2027/index-B-assets/Pilares/Curated%20Labs.webp" alt="ATHENA attendees working together in a hands-on micro-lab" width="1794" height="1261" fetchpriority="high" />
+          <img src="/assets/conference-2027/index-B-assets/Pilares/Curated%20Labs.webp" alt="ATHENA attendees working together in a hands-on workshop" width="1794" height="1261" fetchpriority="high" />
         </div>
       </div>
     </header>
@@ -303,32 +316,32 @@
         <div class="center">
           <span class="eyebrow">Group rates</span>
           <h2>The bigger the team, the bigger the savings.</h2>
-          <p class="lead">Per-seat prices below are based on current Early Bird pricing.</p>
+          <p class="lead" id="priceNote">Per-seat prices below use Tier 2 pricing, which ends December 31.</p>
         </div>
         <div class="rates-grid">
           <div class="rate">
             <span class="size">5 to 9 attendees</span>
             <div class="off">10% off</div>
             <dl>
-              <div><dt>General Admission</dt><dd><s>$545</s>$490.50</dd></div>
-              <div><dt>VIP Experience</dt><dd><s>$795</s>$715.50</dd></div>
+              <div><dt>General Admission</dt><dd data-k="ga" data-r="0.1"><s>$620</s>$558</dd></div>
+              <div><dt>VIP Experience</dt><dd data-k="vip" data-r="0.1"><s>$895</s>$805.50</dd></div>
             </dl>
           </div>
           <div class="rate featured">
-            <span class="badge">Save $81.75 per GA seat</span>
+            <span class="badge" id="gaSave">Save $93 per GA seat</span>
             <span class="size">10 to 19 attendees</span>
             <div class="off">15% off</div>
             <dl>
-              <div><dt>General Admission</dt><dd><s>$545</s>$463.25</dd></div>
-              <div><dt>VIP Experience</dt><dd><s>$795</s>$675.75</dd></div>
+              <div><dt>General Admission</dt><dd data-k="ga" data-r="0.15"><s>$620</s>$527</dd></div>
+              <div><dt>VIP Experience</dt><dd data-k="vip" data-r="0.15"><s>$895</s>$760.75</dd></div>
             </dl>
           </div>
           <div class="rate">
             <span class="size">20 or more attendees</span>
             <div class="off">20% off</div>
             <dl>
-              <div><dt>General Admission</dt><dd><s>$545</s>$436</dd></div>
-              <div><dt>VIP Experience</dt><dd><s>$795</s>$636</dd></div>
+              <div><dt>General Admission</dt><dd data-k="ga" data-r="0.2"><s>$620</s>$496</dd></div>
+              <div><dt>VIP Experience</dt><dd data-k="vip" data-r="0.2"><s>$895</s>$716</dd></div>
             </dl>
           </div>
         </div>
@@ -345,7 +358,7 @@
           <p style="margin-top: 16px">Choose a ticket, set your headcount, and send the request. The ATHENA team replies with your group code and checkout link.</p>
           <ul class="checklist">
             <li><span><strong>A shared language for leadership.</strong> Your team learns the same eight ATHENA Principles, side by side, and brings them back to work.</span></li>
-            <li><span><strong>Skills practiced, not just heard.</strong> Hands-on micro-labs of 75 to 90 minutes on influence, pressure, change, and AI.</span></li>
+            <li><span><strong>Skills practiced, not just heard.</strong> Hands-on workshops on influence, pressure, change, and AI, plus eight live online Leadership Labs after the conference.</span></li>
             <li><span><strong>A network beyond your walls.</strong> Dinner pods and roundtables with leaders from other industries and communities.</span></li>
             <li><span><strong>A team that comes back energized.</strong> Development people remember is development that keeps people.</span></li>
           </ul>
@@ -368,13 +381,13 @@
           </div>
           <div class="result">
             <div><span>Group rate</span><b id="rRate">15% off</b></div>
-            <div><span>Price per seat</span><b id="rSeat">$463.25</b></div>
+            <div><span>Price per seat</span><b id="rSeat">$527</b></div>
             <div class="save"><span>You save</span><b id="rSave">$817.50</b></div>
             <div class="total"><span>Total</span><b id="rTotal">$4,632.50</b></div>
           </div>
           <p class="note" id="rNote"></p>
-          <a class="btn btn-navy" id="request" href="mailto:conference@athenainternational.org">Request your group code</a>
-          <p class="alt">Prefer a form? <a href="https://connect.athenainternational.org/form-conference">Contact the ATHENA team</a></p>
+          <a class="btn btn-navy" id="request" href="https://connect.athenainternational.org/contact?topic=conference-group-code-request">Request your group code</a>
+          <p class="alt">Prefer a form? <a href="https://connect.athenainternational.org/contact?topic=conference-group-or-custom-package">Contact the ATHENA team</a></p>
         </div>
       </div>
     </section>
@@ -427,7 +440,7 @@
             <h2>Need something built for your organization?</h2>
             <p>Larger delegations, sponsorship bundles, or a package that combines tickets with visibility at the conference. Tell us what you need and the ATHENA team will build it with you.</p>
           </div>
-          <a class="btn btn-line-dark" href="https://connect.athenainternational.org/form-conference">Talk to us</a>
+          <a class="btn btn-line-dark" href="https://connect.athenainternational.org/contact?topic=conference-group-or-custom-package">Talk to us</a>
         </div>
       </div>
     </section>
@@ -447,7 +460,7 @@
           <details>
             <summary>Can I mix General Admission and VIP in one group?</summary>
             <!-- PENDENTE: regra de grupo misto (GA + VIP) com a Traci -->
-            <p>Yes. <a href="https://connect.athenainternational.org/form-conference">Contact the ATHENA team</a> with the number of each ticket and we'll set up your group.</p>
+            <p>Yes. <a href="https://connect.athenainternational.org/contact?topic=conference-group-or-custom-package">Contact the ATHENA team</a> with the number of each ticket and we'll set up your group.</p>
           </details>
           <details>
             <summary>Can we combine the group rate with other codes?</summary>
@@ -496,7 +509,15 @@
 
     <script>
       (function () {
-        var PRICES = { ga: 545, vip: 795 };
+        // (18/12) Tier 2 até 31/12 18h PST, depois Regular (mesma regra da landing; ?fase=regular pra conferir)
+        var REG = Date.now() >= Date.UTC(2027, 0, 1, 2, 0, 0) || /[?&]fase=regular/.test(location.search);
+        var PRICES = REG ? { ga: 695, vip: 995 } : { ga: 620, vip: 895 };
+        var money = function (n) { n = Math.round(n * 100) / 100; return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+        document.querySelectorAll("dd[data-k]").forEach(function (d) {
+          var list = PRICES[d.dataset.k]; d.innerHTML = "<s>" + money(list) + "</s>" + money(list * (1 - parseFloat(d.dataset.r)));
+        });
+        document.getElementById("gaSave").textContent = "Save " + money(PRICES.ga * 0.15) + " per GA seat";
+        if (REG) document.getElementById("priceNote").textContent = "Per-seat prices below use Regular pricing.";
         var NAMES = { ga: "General Admission", vip: "VIP" };
         var tier = "ga";
         var seats = document.getElementById("seats");
@@ -528,11 +549,12 @@
           document.getElementById("rNote").textContent = note;
           var subject = "ATHENA 2027 group registration: " + n + " " + NAMES[tier] + " seats";
           var body =
-            "Hello ATHENA team,\n\nWe'd like to register a group for ATHENA 2027.\n\n" +
+            "Hello ATHENA team,\n\nWe'd like a group code for ATHENA 2027.\n\n" +
             "Ticket type: " + NAMES[tier] + "\nNumber of attendees: " + n + "\nEstimated total: " + fmt(total) + " (" + (r ? Math.round(r * 100) + "% group rate" : "standard rate") + ")\n\n" +
-            "Organization:\nContact name:\nPhone:\n\nThank you!";
+            "Organization:\n\nThank you!";
+          // (18/12) vai pro formulário de contato com o assunto marcado e a mensagem pronta (o script da página de contato preenche)
           document.getElementById("request").href =
-            "mailto:conference@athenainternational.org?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+            "https://connect.athenainternational.org/contact?topic=conference-group-code-request&message=" + encodeURIComponent(body);
         }
         document.querySelectorAll(".seg button").forEach(function (b) {
           b.addEventListener("click", function () {
