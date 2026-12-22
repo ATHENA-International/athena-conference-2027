@@ -42,7 +42,7 @@
       var ticket = pick(['ticket', 'ticket_type', 'item']) || 'ATHENA 2027 Ticket';
       // Preço de lista por tipo, pela data (Zeffy não manda o valor real). Tier 2 até 31/12/2026 18:00 PST, depois Regular.
       // O value= da URL do Zeffy fica como reserva; quando o tipo é conhecido, vale a tabela (2026-12-17).
-      var PRICES = { 'GA': [620, 695], 'VIP': [895, 995], 'GA-BOGO': [620, 695], 'VIP-BOGO': [895, 995], 'Student': [145, 145], 'Awards-Day': [120, 145] };
+      var PRICES = { 'GA': [620, 695], 'VIP': [895, 995], 'GA-BOGO': [620, 695], 'VIP-BOGO': [895, 995], 'Student': [145, 145], 'Awards-Day': [120, 145], 'Friday-Day': [420, 495] };
       if (PRICES[ticket]) value = PRICES[ticket][Date.now() >= Date.UTC(2027, 0, 1, 2, 0) ? 1 : 0];
       var qty = parseInt(pick(['qty', 'quantity']), 10);
       if (!(qty > 0)) qty = 1;
